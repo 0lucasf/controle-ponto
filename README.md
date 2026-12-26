@@ -1,9 +1,19 @@
 # Controle de Ponto
 
+[![CI](https://github.com/0lucasf/controle-ponto/actions/workflows/ci.yml/badge.svg)](https://github.com/0lucasf/controle-ponto/actions/workflows/ci.yml)
+
 Empresa pequena costuma controlar o ponto no caderno ou numa planilha
 que ninguém atualiza. No fim do mês, fechar hora extra e falta vira
 discussão. Fiz esse sistema para registrar entrada, almoço, volta e
 saída de cada funcionário e já sair o relatório do mês pronto.
+
+
+## Telas
+
+Capturas reais do sistema rodando localmente, com os dados fictícios de exemplo do `database.sql`:
+
+![Tela de hoje com a situação de cada funcionário](docs/screenshots/hoje.png)
+![Relatório do mês com horas, extras, atrasos e faltas](docs/screenshots/relatorio.png)
 
 ## O que dá para fazer
 
@@ -61,8 +71,10 @@ Acesse <http://localhost:8012> e entre com o usuário de exemplo:
 Os funcionários e registros de exemplo são fictícios, com datas
 relativas a hoje: um fez hora extra ontem, outra chegou atrasada,
 outro trabalhou sem registrar almoço e uma já entrou hoje. O script
-`database.sql` cria um banco novo; para recomeçar do zero, apague o
-arquivo `.fdb` e rode o script de novo.
+`database.sql` cria um banco **novo** — ele não serve para atualizar um
+banco que já tem dados (veja "Backup e atualização" abaixo). Para
+testar do zero, crie o banco de teste com outro nome de arquivo
+`.fdb`, sem apagar o banco que está em uso.
 
 ## Estrutura
 
@@ -84,3 +96,117 @@ homologado: quem lança os registros é o dono/gerente, não há biometria
 nem assinatura do funcionário, e falta é contada de segunda a sexta
 sem considerar feriado. Também não calcula adicional noturno nem
 banco de horas. Testei com Firebird 3.0 e PHP 8.3 no Linux.
+
+## Modelagem do banco
+
+```mermaid
+erDiagram
+    FUNCIONARIOS ||--o{ REGISTROS : registra
+    USUARIOS {
+        int id PK
+        string email UK
+        string senha_hash
+    }
+    FUNCIONARIOS {
+        int id PK
+        string nome
+        string cargo
+        time horario_entrada
+        int jornada_min
+        smallint ativo
+    }
+    REGISTROS {
+        int id PK
+        int funcionario_id FK
+        string tipo "ENTRADA, ALMOCO_SAIDA, ALMOCO_VOLTA, SAIDA"
+        timestamp registrado_em
+    }
+```
+
+## Regras de negócio e exemplo
+
+- **Ordem do dia**: entrada → saída para almoço → volta → saída; sair
+  direto sem almoço é permitido, lançar registro esquecido de outro dia
+  também, registro no futuro não.
+- **Anti-duplicado no banco** (trigger `trg_registros_duplicado`): o mesmo
+  tipo duas vezes no mesmo dia é recusado com a exception
+  `ex_ponto_duplicado`, mesmo gravando direto na tabela.
+- **Resumo do mês** (procedure `resumo_mes`): para cada dia com entrada,
+  minutos trabalhados = saída − entrada − almoço (quando os dois
+  registros de almoço existem); dia sem saída não entra na soma de horas.
+  Exemplo dos dados fictícios: entrada 07:58, almoço 12:00–13:00, saída
+  18:30 → 572 minutos trabalhados (9h32); com jornada de 480 minutos
+  (8h), são **92 minutos extras** no dia.
+- **Atraso**: entrada mais de 10 minutos depois do `horario_entrada`
+  combinado conta como atraso no relatório (08:25 para horário 08:00
+  conta; 08:09, não).
+- **Falta**: dia de semana (seg–sex) sem entrada. Feriado não é
+  considerado — limitação assumida abaixo.
+
+## Segurança e erros
+
+- Login com `password_verify` sobre hash bcrypt gravado no banco; a senha
+  de exemplo do `database.sql` é pública de propósito (é dado fictício de
+  estudo) e **precisa ser trocada** antes de qualquer uso real.
+- Sessão com cookie `httponly` e `samesite=Lax`, regeneração do ID de
+  sessão no login e token CSRF em todos os formulários que gravam dados.
+- Consultas com prepared statements do PDO; saída escapada com
+  `htmlspecialchars`.
+- O `config.php` (caminho do `.fdb` e senha do Firebird) fica fora do Git
+  pelo `.gitignore`. Em uso real, crie um usuário Firebird próprio para o
+  sistema em vez de usar o `SYSDBA`, e não exponha a porta 3050 na
+  internet.
+- Erros de regra do banco (exceptions próprias, `CHECK`s) são tratados na
+  tela com mensagem em português; erro inesperado de conexão aparece como
+  falha ao conectar — confira caminho do `.fdb`, senha e se o serviço do
+  Firebird está rodando.
+
+## Backup e atualização de um banco existente
+
+O `database.sql` é script de **criação**, não de migração: rodar de novo
+num banco existente não atualiza estrutura nem deve ser o caminho para
+"recomeçar". Apagar o `.fdb` apaga todos os dados de forma irreversível,
+então isso nunca é o procedimento padrão.
+
+Backup com a ferramenta oficial do Firebird (`gbak`), sem parar o banco:
+
+```bash
+gbak -b -user SYSDBA -password <senha> localhost:/caminho/banco.fdb backup-AAAA-MM-DD.fbk
+```
+
+Restauração (sempre para um arquivo **novo**, conferindo antes de trocar
+o banco em uso):
+
+```bash
+gbak -c -user SYSDBA -password <senha> backup-AAAA-MM-DD.fbk localhost:/caminho/banco-restaurado.fdb
+```
+
+Para atualizar a estrutura de um banco que já tem dados:
+
+1. Faça backup com `gbak` e guarde o `.fbk` fora da pasta do sistema.
+2. Aplique só as alterações novas (um `ALTER TABLE`, uma procedure
+   recriada com `CREATE OR ALTER`, um `CHECK` novo) num script separado,
+   testando antes numa cópia restaurada do backup.
+3. Se um `CHECK` novo recusar dados antigos, corrija os dados primeiro —
+   não force a alteração apagando registros.
+4. Só depois de conferir na cópia, aplique no banco em uso, de
+   preferência com ninguém usando o sistema.
+
+## Testes
+
+Não há suíte automatizada ainda; o CI confere a sintaxe de todos os
+arquivos PHP (`php -l`). Roteiro manual reproduzível, com o banco de
+exemplo recém-criado:
+
+1. Entrar com o usuário de exemplo e conferir a tela de hoje (uma
+   funcionária já entrou, os demais sem registro).
+2. Registrar a entrada de um funcionário e tentar registrar a mesma
+   entrada de novo: o sistema recusa com a mensagem de duplicado.
+3. Abrir o relatório do mês: o funcionário do exemplo com saída às
+   18:30 aparece com hora extra, e a que entrou às 08:25 com 1 atraso.
+4. Excluir um registro lançado errado e conferir o relatório de novo.
+
+## Licença e autoria
+
+Feito por Lucas França como projeto de estudo/portfólio. Licença MIT —
+veja o arquivo [LICENSE](LICENSE).
