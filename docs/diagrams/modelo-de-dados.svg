@@ -40,69 +40,69 @@
 <text class="title" x="40" y="48" text-anchor="start">Controle de ponto — modelo de dados</text>
 <text class="subtitle" x="40" y="78" text-anchor="start">Firebird · database.sql (trigger + procedure)  ·  campo sem marca = NOT NULL  ·  NULL = aceita nulo</text>
 <line x1="40" y1="96" x2="1040" y2="96" stroke="#0b6e6e" stroke-width="3"/>
-<polyline class="rel" points="456,214 624,214"/>
-<circle cx="456" cy="214" r="4.5" class="arrow"/>
-<circle cx="624" cy="214" r="4.5" class="arrow"/>
-<rect class="card" x="36" y="128" width="420" height="222" rx="14"/>
-<path d="M36 142 a14 14 0 0 1 14 -14 h392 a14 14 0 0 1 14 14 v32 h-420 z" fill="#b45309"/>
-<text class="head" x="54" y="158" text-anchor="start">funcionarios</text>
-<text class="headsub" x="440" y="157" text-anchor="end">jornada combinada</text>
-<text class="field" x="54" y="196" text-anchor="start">id</text>
-<text class="ftype" x="440" y="196" text-anchor="end">int  PK</text>
-<line x1="50" y1="204" x2="442" y2="204" class="rowline"/>
-<text class="field" x="54" y="223" text-anchor="start">nome</text>
-<text class="ftype" x="440" y="223" text-anchor="end">varchar</text>
-<line x1="50" y1="231" x2="442" y2="231" class="rowline"/>
-<text class="field" x="54" y="250" text-anchor="start">cargo</text>
-<text class="ftype" x="376" y="250" text-anchor="end">varchar</text>
-<text class="null" x="440" y="250" text-anchor="end">NULL</text>
-<line x1="50" y1="258" x2="442" y2="258" class="rowline"/>
-<text class="field" x="54" y="277" text-anchor="start">horario_entrada</text>
-<text class="ftype" x="440" y="277" text-anchor="end">time</text>
-<line x1="50" y1="285" x2="442" y2="285" class="rowline"/>
-<text class="field" x="54" y="304" text-anchor="start">jornada_min</text>
-<text class="ftype" x="440" y="304" text-anchor="end">int</text>
-<line x1="50" y1="312" x2="442" y2="312" class="rowline"/>
-<text class="field" x="54" y="331" text-anchor="start">ativo</text>
-<text class="ftype" x="440" y="331" text-anchor="end">smallint</text>
-<rect class="card" x="624" y="128" width="420" height="195" rx="14"/>
-<path d="M624 142 a14 14 0 0 1 14 -14 h392 a14 14 0 0 1 14 14 v32 h-420 z" fill="#b45309"/>
-<text class="head" x="642" y="158" text-anchor="start">registros</text>
-<text class="headsub" x="1028" y="157" text-anchor="end">marcações do dia</text>
-<text class="field" x="642" y="196" text-anchor="start">id</text>
-<text class="ftype" x="1028" y="196" text-anchor="end">int  PK</text>
-<line x1="638" y1="204" x2="1030" y2="204" class="rowline"/>
-<text class="field" x="642" y="223" text-anchor="start">funcionario_id</text>
-<text class="ftype" x="1028" y="223" text-anchor="end">int  FK</text>
-<line x1="638" y1="231" x2="1030" y2="231" class="rowline"/>
-<text class="field" x="642" y="250" text-anchor="start">tipo</text>
-<text class="ftype" x="1028" y="250" text-anchor="end">varchar</text>
-<line x1="638" y1="258" x2="1030" y2="258" class="rowline"/>
-<text class="field" x="642" y="277" text-anchor="start">registrado_em</text>
-<text class="ftype" x="1028" y="277" text-anchor="end">timestamp</text>
-<line x1="638" y1="285" x2="1030" y2="285" class="rowline"/>
-<text class="field" x="642" y="304" text-anchor="start">observacao</text>
-<text class="ftype" x="964" y="304" text-anchor="end">varchar</text>
-<text class="null" x="1028" y="304" text-anchor="end">NULL</text>
-<rect class="card" x="36" y="434" width="420" height="168" rx="14"/>
-<path d="M36 448 a14 14 0 0 1 14 -14 h392 a14 14 0 0 1 14 14 v32 h-420 z" fill="#b45309"/>
-<text class="head" x="54" y="464" text-anchor="start">usuarios</text>
-<text class="headsub" x="440" y="463" text-anchor="end">login · sem FK</text>
-<text class="field" x="54" y="502" text-anchor="start">id</text>
-<text class="ftype" x="440" y="502" text-anchor="end">int  PK</text>
-<line x1="50" y1="510" x2="442" y2="510" class="rowline"/>
-<text class="field" x="54" y="529" text-anchor="start">nome</text>
-<text class="ftype" x="440" y="529" text-anchor="end">varchar</text>
-<line x1="50" y1="537" x2="442" y2="537" class="rowline"/>
-<text class="field" x="54" y="556" text-anchor="start">email</text>
-<text class="ftype" x="440" y="556" text-anchor="end">varchar  UK</text>
-<line x1="50" y1="564" x2="442" y2="564" class="rowline"/>
-<text class="field" x="54" y="583" text-anchor="start">senha_hash</text>
-<text class="ftype" x="440" y="583" text-anchor="end">varchar</text>
-<rect class="chip" x="443" y="198" width="195" height="32" rx="16"/>
+<polyline class="rel" points="410,214 670,214"/>
+<circle cx="410" cy="214" r="4.5" class="arrow"/>
+<circle cx="670" cy="214" r="4.5" class="arrow"/>
+<rect class="card" x="40" y="128" width="370" height="222" rx="14"/>
+<path d="M40 142 a14 14 0 0 1 14 -14 h342 a14 14 0 0 1 14 14 v32 h-370 z" fill="#b45309"/>
+<text class="head" x="58" y="158" text-anchor="start">funcionarios</text>
+<text class="headsub" x="394" y="157" text-anchor="end">jornada combinada</text>
+<text class="field" x="58" y="196" text-anchor="start">id</text>
+<text class="ftype" x="394" y="196" text-anchor="end">int  PK</text>
+<line x1="54" y1="204" x2="398" y2="204" class="rowline"/>
+<text class="field" x="58" y="223" text-anchor="start">nome</text>
+<text class="ftype" x="394" y="223" text-anchor="end">varchar</text>
+<line x1="54" y1="231" x2="398" y2="231" class="rowline"/>
+<text class="field" x="58" y="250" text-anchor="start">cargo</text>
+<text class="ftype" x="330" y="250" text-anchor="end">varchar</text>
+<text class="null" x="394" y="250" text-anchor="end">NULL</text>
+<line x1="54" y1="258" x2="398" y2="258" class="rowline"/>
+<text class="field" x="58" y="277" text-anchor="start">horario_entrada</text>
+<text class="ftype" x="394" y="277" text-anchor="end">time</text>
+<line x1="54" y1="285" x2="398" y2="285" class="rowline"/>
+<text class="field" x="58" y="304" text-anchor="start">jornada_min</text>
+<text class="ftype" x="394" y="304" text-anchor="end">int</text>
+<line x1="54" y1="312" x2="398" y2="312" class="rowline"/>
+<text class="field" x="58" y="331" text-anchor="start">ativo</text>
+<text class="ftype" x="394" y="331" text-anchor="end">smallint</text>
+<rect class="card" x="670" y="128" width="370" height="195" rx="14"/>
+<path d="M670 142 a14 14 0 0 1 14 -14 h342 a14 14 0 0 1 14 14 v32 h-370 z" fill="#b45309"/>
+<text class="head" x="688" y="158" text-anchor="start">registros</text>
+<text class="headsub" x="1024" y="157" text-anchor="end">marcações do dia</text>
+<text class="field" x="688" y="196" text-anchor="start">id</text>
+<text class="ftype" x="1024" y="196" text-anchor="end">int  PK</text>
+<line x1="684" y1="204" x2="1026" y2="204" class="rowline"/>
+<text class="field" x="688" y="223" text-anchor="start">funcionario_id</text>
+<text class="ftype" x="1024" y="223" text-anchor="end">int  FK</text>
+<line x1="684" y1="231" x2="1026" y2="231" class="rowline"/>
+<text class="field" x="688" y="250" text-anchor="start">tipo</text>
+<text class="ftype" x="1024" y="250" text-anchor="end">varchar</text>
+<line x1="684" y1="258" x2="1026" y2="258" class="rowline"/>
+<text class="field" x="688" y="277" text-anchor="start">registrado_em</text>
+<text class="ftype" x="1024" y="277" text-anchor="end">timestamp</text>
+<line x1="684" y1="285" x2="1026" y2="285" class="rowline"/>
+<text class="field" x="688" y="304" text-anchor="start">observacao</text>
+<text class="ftype" x="960" y="304" text-anchor="end">varchar</text>
+<text class="null" x="1024" y="304" text-anchor="end">NULL</text>
+<rect class="card" x="355" y="434" width="370" height="168" rx="14"/>
+<path d="M355 448 a14 14 0 0 1 14 -14 h342 a14 14 0 0 1 14 14 v32 h-370 z" fill="#b45309"/>
+<text class="head" x="373" y="464" text-anchor="start">usuarios</text>
+<text class="headsub" x="709" y="463" text-anchor="end">login · sem FK</text>
+<text class="field" x="373" y="502" text-anchor="start">id</text>
+<text class="ftype" x="709" y="502" text-anchor="end">int  PK</text>
+<line x1="369" y1="510" x2="711" y2="510" class="rowline"/>
+<text class="field" x="373" y="529" text-anchor="start">nome</text>
+<text class="ftype" x="709" y="529" text-anchor="end">varchar</text>
+<line x1="369" y1="537" x2="711" y2="537" class="rowline"/>
+<text class="field" x="373" y="556" text-anchor="start">email</text>
+<text class="ftype" x="709" y="556" text-anchor="end">varchar  UK</text>
+<line x1="369" y1="564" x2="711" y2="564" class="rowline"/>
+<text class="field" x="373" y="583" text-anchor="start">senha_hash</text>
+<text class="ftype" x="709" y="583" text-anchor="end">varchar</text>
+<rect class="chip" x="423" y="198" width="235" height="32" rx="16"/>
 <text class="chiptxt" x="540" y="219" text-anchor="middle">funcionario_id NOT NULL</text>
-<text class="card-n" x="480" y="188" text-anchor="middle">1</text>
-<text class="card-n" x="600" y="188" text-anchor="middle">0..N</text>
+<text class="card-n" x="438" y="188" text-anchor="middle">1</text>
+<text class="card-n" x="642" y="188" text-anchor="middle">0..N</text>
 <rect class="card" x="40" y="642" width="1000" height="133" rx="14"/>
 <line x1="540" y1="658" x2="540" y2="759" class="rowline"/>
 <text class="notehead" x="64" y="678" text-anchor="start">O banco garante (database.sql)</text>

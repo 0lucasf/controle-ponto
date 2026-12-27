@@ -106,6 +106,8 @@ banco de horas. Testei com Firebird 3.0 e PHP 8.3 no Linux.
 
 ![Diagrama entidade-relacionamento do controle de ponto: cada registro pertence a exatamente um funcionário (funcionario_id NOT NULL); a trigger trg_registros_duplicado no banco recusa o mesmo tipo de ponto duas vezes no mesmo dia; usuarios é tabela isolada, só de login.](docs/diagrams/modelo-de-dados.svg)
 
+[Ampliar diagrama](docs/diagrams/modelo-de-dados.svg)
+
 Leitura do diagrama: a cardinalidade foi conferida no `database.sql` — FK marcada `NULL` é opcional (0..1) e campo sem marca é `NOT NULL`. O quadro inferior separa o que o **banco** garante (FK, `CHECK`, trigger, `ENUM`) do que a **aplicação** garante (regra no PHP). Fonte editável (Mermaid): [docs/diagrams/modelo-de-dados.mmd](docs/diagrams/modelo-de-dados.mmd).
 
 ## Regras de negócio e exemplo
