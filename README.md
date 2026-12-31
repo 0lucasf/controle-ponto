@@ -187,17 +187,28 @@ Para atualizar a estrutura de um banco que já tem dados:
 
 ## Testes
 
-Não há suíte automatizada ainda; o CI confere a sintaxe de todos os
-arquivos PHP (`php -l`). Roteiro manual reproduzível, com o banco de
-exemplo recém-criado:
+Suíte de integração em `tests/integracao.php` (10 casos), rodada no CI
+contra um **Firebird 3 real**: o workflow instala o servidor, cria o
+banco de teste pelo `database.sql`, roda os testes (funcional,
+login de exemplo, precisão monetária, transação/rollback e
+concorrência com dois processos disputando o mesmo registro) e faz
+backup com `gbak` restaurando num arquivo novo e comparando as
+contagens. Também confere a sintaxe PHP (`php -l`) em PHP 8.2 e 8.3.
 
-1. Entrar com o usuário de exemplo e conferir a tela de hoje (uma
-   funcionária já entrou, os demais sem registro).
-2. Registrar a entrada de um funcionário e tentar registrar a mesma
-   entrada de novo: o sistema recusa com a mensagem de duplicado.
-3. Abrir o relatório do mês: o funcionário do exemplo com saída às
-   18:30 aparece com hora extra, e a que entrou às 08:25 com 1 atraso.
-4. Excluir um registro lançado errado e conferir o relatório de novo.
+Para rodar local, com um banco descartável criado pelo `database.sql`:
+
+```bash
+TEST_FB_DB=/caminho/controle_ponto_teste.fdb TEST_FB_USER=SYSDBA \
+TEST_FB_PASS=... php tests/integracao.php
+```
+
+Os testes usam dados fictícios com prefixo `TESTE-` e apagam tudo no
+fim. Roteiro manual rápido, com os exemplos recém-criados:
+
+1. Entrar com o usuário de exemplo e conferir a tela de hoje.
+2. Registrar a entrada de um funcionário e tentar de novo: recusado.
+3. No relatório do mês, conferir hora extra e atraso dos exemplos.
+4. Excluir um registro lançado errado e conferir o relatório.
 
 ## Licença e autoria
 

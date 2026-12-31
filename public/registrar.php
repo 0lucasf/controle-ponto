@@ -53,6 +53,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         try {
             $problema = null;
             transacao($pdo, function () use ($pdo, $funcionarioId, $valores, $quando, $proximos, &$problema) {
+                // Trava a linha do funcionário: dois registros ao mesmo
+                // tempo para a mesma pessoa entram em fila, e o segundo
+                // confere a sequência já com o primeiro gravado. Sem a
+                // trava, os dois liam o mesmo "último registro" e a
+                // trigger anti-duplicado (que lê sem travar) podia não
+                // enxergar o registro ainda não confirmado do outro.
+                $trava = $pdo->prepare(
+                    'SELECT id FROM funcionarios WHERE id = ? WITH LOCK'
+                );
+                $trava->execute([$funcionarioId]);
+                $trava->fetchColumn(); // sem ler a linha, a trava não pega
+
                 $stmt = $pdo->prepare(
                     'SELECT tipo, registrado_em FROM registros
                       WHERE funcionario_id = ? AND CAST(registrado_em AS DATE) = ?
