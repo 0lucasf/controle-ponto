@@ -38,7 +38,7 @@ $registros = $pdo->query(
       <td><?= e(rotuloTipo($registro['TIPO'])) ?></td>
       <td><?= e($registro['OBSERVACAO'] ?? '-') ?></td>
       <td class="acoes">
-        <form method="post" onsubmit="return confirm('Excluir esse registro?')">
+        <form method="post" data-confirm="Excluir esse registro?">
           <?= campoCsrf() ?>
           <input type="hidden" name="id" value="<?= (int) $registro['ID'] ?>">
           <button type="submit" class="botao-excluir">Excluir</button>
