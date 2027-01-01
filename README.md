@@ -237,6 +237,13 @@ fim. Roteiro manual rápido, com os exemplos recém-criados:
 3. No relatório do mês, conferir hora extra e atraso dos exemplos.
 4. Excluir um registro lançado errado e conferir o relatório.
 
+Há ainda a suíte de segurança de login em `tests/seguranca.php`
+(17 casos, sem banco): limite de tentativas por conta + IP,
+credencial de demonstração só em localhost e senha de banco
+padrão recusada fora de localhost. Ela roda no CI em PHP 8.2 e
+8.3 (`php tests/seguranca.php` para rodar local). Somando as
+suítes, o projeto tem 27 casos de teste.
+
 ## Licença e autoria
 
 Feito por Lucas França como projeto de estudo/portfólio. Licença MIT —
